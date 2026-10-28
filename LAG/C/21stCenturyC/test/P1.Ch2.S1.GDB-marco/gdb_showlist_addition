@@ -1,0 +1,21 @@
+define pl
+    if $arg1
+        phead $arg0 $arg1
+    else
+        phead $arg0 $ptr
+    end
+    while $pdata
+        pnext $arg0
+    end
+end
+
+document phead
+Print all the element of a list.
+view the list with something like
+gdb> phead char datalist
+gdb> pl char
+Or you can skip the use of phead like
+gdb> pl char datalist
+This macro defines $ptr as the current pointed-to list struct, and
+$pdata as the data in that list element.
+end
