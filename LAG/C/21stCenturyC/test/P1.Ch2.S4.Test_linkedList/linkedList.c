@@ -6,15 +6,16 @@ void* linkedList_guard;
 
 typedef struct linkedList_node{
     void* value;
-    void* next;
+    struct linkedList_node* next;
 }linkedList_node;
 
 static linkedList_node* linkedList_node_new(linkedList_node* prev, void* v){
-    linkedList_node* new = malloc(sizeof(linkedList_node));
-    new->value = v;
-    new->next = NULL;
-    if(prev) prev->next = new;
-    return new;
+    linkedList_node* out = malloc(sizeof(linkedList_node));
+    if(!out) { perror("malloc"); abort();}
+    out->value = v;
+    out->next = NULL;
+    if(prev) prev->next = out;
+    return out;
 }
 
 static void linkedList_init(linkedList* ll){
@@ -27,6 +28,7 @@ linkedList* linkedList_new(void){
     static int llg;
     if (!linkedList_guard) linkedList_guard = &llg;
     linkedList* out = malloc(sizeof(linkedList));
+    if(!out) { perror("malloc"); abort();}
     *out = (linkedList){};
     linkedList_init(out);
     return out;
@@ -34,8 +36,8 @@ linkedList* linkedList_new(void){
 
 static linkedList_node* linkedList_node_get(linkedList* ll, int num){
     linkedList_node* node = (linkedList_node*)ll->head;
-    if(num >= ll->length) {fprintf(stderr, "linked list index out of range.\n"); abort();}
-    for(;num;num--) node = (linkedList_node*)node->next;
+    if(num >= ll->length || num < 0) {fprintf(stderr, "linked list index out of range.\n"); abort();}
+    for(;num;num--) node = node->next;
     return node;
 }
 void* linkedList_get(linkedList* ll, int num){
@@ -63,6 +65,6 @@ static void linkedList_node_free(linkedList_node* lln){
 }
 
 void linkedList_free(linkedList* ll){
-    if(ll->length) linkedList_node_free(ll->head);      
+    linkedList_node_free(ll->head);      
     free(ll);
 }
