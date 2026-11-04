@@ -9,7 +9,7 @@ define pl
     end
 end
 
-document phead
+document pl
 Print all the element of a list.
 view the list with something like
 gdb> phead char datalist
