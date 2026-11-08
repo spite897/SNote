@@ -1,0 +1,50 @@
+        -:    0:Source:dict.c
+        -:    0:Graph:dict.gcno
+        -:    0:Data:dict.gcda
+        -:    0:Runs:2
+        -:    1:/* See compilation notes in dict_use.c*/
+        -:    2:#include <stdio.h>
+        -:    3:#include <stdlib.h>
+        -:    4:#include "dict.h"
+        -:    5:
+        -:    6:void *dictionary_not_found;
+        -:    7:
+        6:    8:dictionary *dictionary_new (void){
+        6:    9:    static int dnf;
+       4*:   10:    if (!dictionary_not_found) dictionary_not_found = &dnf;
+        6:   11:    dictionary *out= malloc(sizeof(dictionary));
+        6:   12:    *out= (dictionary){ };
+        6:   13:    return out;
+        -:   14:}
+        -:   15:
+       12:   16:static void dictionary_add_keyval(dictionary *in, keyval *kv){
+       12:   17:    in->length++;
+       12:   18:    in->pairs = realloc(in->pairs, in->length*sizeof(keyval*));
+       12:   19:    in->pairs[in->length-1] = kv;
+       12:   20:}
+        -:   21:
+        8:   22:void dictionary_add(dictionary *in, char *key, void *value){
+       8*:   23:    if (!key){fprintf(stderr, "NULL is not a valid key.\n"); abort();}
+        8:   24:    dictionary_add_keyval(in, keyval_new(key, value));
+        8:   25:}
+        -:   26:
+       12:   27:void *dictionary_find(dictionary const *in, char const *key){
+       24:   28:    for (int i=0; i< in->length; i++)
+       20:   29:        if (keyval_matches(in->pairs[i], key))
+        8:   30:            return in->pairs[i]->value;
+        4:   31:    return dictionary_not_found;
+        -:   32:}
+        -:   33:
+        2:   34:dictionary *dictionary_copy(dictionary *in){
+        2:   35:    dictionary *out = dictionary_new();
+        6:   36:    for (int i=0; i< in->length; i++)
+        4:   37:        dictionary_add_keyval(out, keyval_copy(in->pairs[i]));
+        2:   38:    return out;
+        -:   39:}
+        -:   40:
+        6:   41:void dictionary_free(dictionary *in){
+       18:   42:    for (int i=0; i< in->length; i++)
+       12:   43:        keyval_free(in->pairs[i]);
+        6:   44:    free(in->pairs);
+        6:   45:    free(in);
+        6:   46:}
