@@ -1,0 +1,142 @@
+\input cwebmac
+
+\M{1}
+/* See compilation notes in groupabm.w*/
+
+\fi
+
+\M{2}Here in the introductory material, we include the header and specify
+the global list of groups that the program makes use of. We'll need
+new/copy/free functions for each group.
+
+\Y\B\8\#\&{include} \.{"groups.h"}\6
+$\\{GList}*\\{group\_list};$ \X3:new group\X\X4:copy group\X\X5:free group\X\par
+\fi
+
+\M{3}The new group method is boilerplate: we \PB{\\{malloc}} some space,
+fill the struct using designated initializers, and append the newly-formed
+group to the list.
+
+\Y\B\4\X3:new group\X${}\E{}$\6
+\1\1${}\\{group\_s}*\\{group\_new}(\\{gsl\_vector}*\\{position})$ $\{$ %
+\&{static} \&{int} \\{id}${}\K\T{0};{}$\7
+${}\\{group\_s}*\\{out}\K\\{malloc}{}$(\&{sizeof} (\\{group\_s})); \1\1${}{*}%
+\\{out}\K(\\{group\_s})$ $\{$ $.$ $\\{position}\K\\{apop\_vector\_copy}(%
+\\{position})$ $,$ $.$ $\\{id}\K\\{id}\PP$ $,$ $.$ $\\{size}\K\T{1}$ $\}$  ;\6
+${}\\{group\_list}\K\\{g\_list\_append}(\\{group\_list},\39\\{out});{}$\6
+\&{return} \\{out}; $\}{}$\par
+\U2.\fi
+
+\M{4}When an agent joins a group, the group is `copied' to the agent, but
+there isn't any memory being copied: the group is simply modified to
+accommodate the new person. We have to increment the reference count, which
+is easy enough, and then modify the mean position.  If the mean position
+without the $n$th person is $P_{n-1}$, and the $n$th person is at position
+$p$, then the new mean position with the person, $P_n$ is the weighted sum.
+
+$$P_n = \left( (n-1)P_{n-1}/n \right) + p/n.$$
+
+We calculate that for each dimension.
+
+\Y\B\4\X4:copy group\X${}\E{}$\6
+\1\1${}\\{group\_s}*\\{group\_join}(\\{group\_s}*\\{joinme},\39\\{gsl\_vector}*%
+\\{position})\2\2{}$\6
+${}\{{}$\1\6
+\&{int} \|n${}\K\PP\\{joinme}\MG\\{size}{}$;\SHC{increment the reference count
+}\7
+\&{for} (\&{int} \|i${}\K\T{0};{}$ ${}\|i<\\{joinme}\MG\\{position}\MG%
+\\{size};{}$ ${}\|i\PP){}$\5
+${}\{{}$\1\6
+${}\\{joinme}\MG\\{position}\MG\\{data}[\|i]\MRL{*{\K}}(\|n-\T{1.})/\|n;{}$\6
+${}\\{joinme}\MG\\{position}\MG\\{data}[\|i]\MRL{+{\K}}\\{position}\MG\\{data}[%
+\|i]/\|n;{}$\6
+\4${}\}{}$\2\6
+\&{return} \\{joinme};\6
+\4${}\}{}$\2\par
+\U2.\fi
+
+\M{5}The `free` function really only frees the group when the reference count
+is zero. When it isn't, then we need to run the data-augmenting formula
+for the mean in reverse to remove a person.
+
+\Y\B\4\X5:free group\X${}\E{}$\6
+\1\1\&{void} ${}\\{group\_exit}(\\{group\_s}*\\{leaveme},\39\\{gsl\_vector}*%
+\\{position})\2\2{}$\6
+${}\{{}$\1\6
+\&{int} \|n${}\K\\{leaveme}\MG\\{size}\MM{}$;\SHC{lower the reference count }\7
+\&{for} (\&{int} \|i${}\K\T{0};{}$ ${}\|i<\\{leaveme}\MG\\{position}\MG%
+\\{size};{}$ ${}\|i\PP){}$\5
+${}\{{}$\1\6
+${}\\{leaveme}\MG\\{position}\MG\\{data}[\|i]\MRL{-{\K}}\\{position}\MG%
+\\{data}[\|i]/\|n;{}$\6
+${}\\{leaveme}\MG\\{position}\MG\\{data}[\|i]\MRL{*{\K}}\|n/(\|n-\T{1.});{}$\6
+\4${}\}{}$\2\6
+\&{if} ${}(\\{leaveme}\MG\\{size}\E\T{0}){}$\5
+${}\{{}$\SHC{garbage collect? }\1\6
+${}\\{gsl\_vector\_free}(\\{leaveme}\MG\\{position});{}$\6
+${}\\{group\_list}\K\\{g\_list\_remove}(\\{group\_list},\39\\{leaveme});{}$\6
+\\{free}(\\{leaveme});\6
+\4${}\}{}$\2\6
+\4${}\}{}$\2\par
+\U2.\fi
+
+\M{6}I played around a lot with different rules for how exactly people
+evaluate the distance to the groups. In the end, I wound up using the $L_3$
+norm. The standard distance is the $L_2$ norm, aka Euclidian distance,
+meaning that the distance between $(x_1, y_1)$ and $(x_2, y_2)$ is
+$\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}$. This is $L_3$,
+$\sqrt[3]{(x_1-x_2)^3+(y_1-y_2)^3}$.
+This and the call to \PB{\\{apop\_copy}} above are the only calls to the
+Apophenia
+library; you could write around them if you don't have that library on hand.
+
+\Y\B\4\X6:distance\X${}\E{}$\6
+\\{apop\_vector\_distance} $(\|g\MG\\{position},\39\\{position},\39$ $.$ $%
+\\{metric}\K\.{'L'}$ $,$ $.$ $\\{norm}\K\T{3}$ )\par
+\U7.\fi
+
+\M{7}By `closest', I mean the group that provides the greatest benefit,
+by having the smallest distance minus weighted size. Given the utility
+function represented by the \PB{\\{dist}} line, this is just a simple \PB{%
+\&{for}}
+loop to find the smallest distance.
+
+\Y\B\1\1${}\\{group\_s}*\\{group\_closest}(\\{gsl\_vector}*\\{position},\39{}$%
+\&{double} \\{mass\_benefit})\2\2\6
+${}\{{}$\1\6
+${}\\{group\_s}*\\{fave}\K\NULL;{}$\7
+\&{double} \\{smallest\_dist}${}\K\.{GSL\_POSINF};{}$\7
+\&{for} ${}(\\{GList}*\\{gl}\K\\{group\_list};{}$ ${}\\{gl}\I\NULL;{}$ ${}%
+\\{gl}\K\\{gl}\MG\\{next}){}$\5
+${}\{{}$\1\6
+${}\\{group\_s}*\|g\K\\{gl}\MG\\{data};{}$\7
+\&{double} \\{dist}${}\K\X6:distance\X-\\{mass\_benefit}*\|g\MG\\{size};{}$\7
+\&{if} ${}(\\{dist}<\\{smallest\_dist}){}$\5
+${}\{{}$\1\6
+${}\\{smallest\_dist}\K\\{dist};{}$\6
+${}\\{fave}\K\|g;{}$\6
+\4${}\}{}$\2\6
+\4${}\}{}$\2\6
+\&{return} \\{fave};\6
+\4${}\}{}$\2\par
+\fi
+
+\M{8}Gnuplot is automation-friendly. Here we get an animated simulation with
+four lines of plotting code. The header \PB{\\{plot}\.{'-'}} tells the system
+to plot
+the data to follow, then we print the $(X, Y)$ positions, one to a line. The
+final \PB{\|e} indicates the end of the data set. The main program will set
+some
+initial Gnuplot settings.
+
+\Y\B\1\1\&{void} \\{print\_groups}(\,) $\{$ \\{printf}(\.{"plot\ '-'\ with\
+point}\)\.{s\ pointtype\ 6\\n"}); \&{for} ${}(\\{GList}*\\{gl}\K\\{group%
+\_list};{}$ ${}\\{gl}\I\NULL;{}$ ${}\\{gl}\K\\{gl}\MG\\{next})$ \\{apop\_vector%
+\_print} ( ( ( \\{group\_s} $*$ ) $\\{gl}\MG\\{data}$ ) $\MG$ \\{position} )  ;%
+\6
+\\{printf}(\.{"e\\n"}); $\}{}$\par
+\fi
+
+\inx
+\fin
+\end

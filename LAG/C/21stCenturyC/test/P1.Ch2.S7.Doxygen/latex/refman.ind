@@ -1,0 +1,47 @@
+\begin{theindex}
+
+  \item {21st-\/Century-\/Examples}, \hyperpage{5}
+
+  \indexspace
+
+  \item {Compiling the program}, \hyperpage{3}
+
+  \indexspace
+
+  \item {get\_rss}
+    \subitem {nyt\_feed.c}, \hyperpage{10}
+
+  \indexspace
+
+  \item {My Project}, \hyperpage{1}
+
+  \indexspace
+
+  \item {nyt\_feed.c}, \hyperpage{9}
+    \subitem {get\_rss}, \hyperpage{10}
+    \subitem {outfile}, \hyperpage{11}
+    \subitem {parse}, \hyperpage{10}
+    \subitem {print\_to\_html}, \hyperpage{10}
+    \subitem {rss\_url}, \hyperpage{11}
+    \subitem {rssfile}, \hyperpage{11}
+
+  \indexspace
+
+  \item {outfile}
+    \subitem {nyt\_feed.c}, \hyperpage{11}
+
+  \indexspace
+
+  \item {parse}
+    \subitem {nyt\_feed.c}, \hyperpage{10}
+  \item {print\_to\_html}
+    \subitem {nyt\_feed.c}, \hyperpage{10}
+
+  \indexspace
+
+  \item {rss\_url}
+    \subitem {nyt\_feed.c}, \hyperpage{11}
+  \item {rssfile}
+    \subitem {nyt\_feed.c}, \hyperpage{11}
+
+\end{theindex}

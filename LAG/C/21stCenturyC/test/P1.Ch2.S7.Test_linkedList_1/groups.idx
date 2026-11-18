@@ -1,0 +1,38 @@
+\I\\{apop\_copy}, 6.
+\I\\{apop\_vector\_copy}, 3.
+\I\\{apop\_vector\_distance}, 6.
+\I\\{apop\_vector\_print}, 8.
+\I\\{data}, 4, 5, 7, 8.
+\I\\{dist}, \[7].
+\I\\{fave}, 7.
+\I\\{free}, 5.
+\I\\{g\_list\_append}, 3.
+\I\\{g\_list\_remove}, 5.
+\I\\{gl}, 7, 8.
+\I\\{GList}, 2, 7, 8.
+\I\\{group\_closest}, 7.
+\I\\{group\_exit}, \[5].
+\I\\{group\_join}, 4.
+\I\\{group\_list}, 2, 3, 5, 7, 8.
+\I\\{group\_new}, 3.
+\I\\{group\_s}, \[3], \[4], 5, \[7], 8.
+\I\.{GSL\_POSINF}, 7.
+\I\\{gsl\_vector}, 3, 4, 5, 7.
+\I\\{gsl\_vector\_free}, 5.
+\I\|{i}, \[4], \[5].
+\I\\{id}, \[3].
+\I\\{joinme}, 4.
+\I\\{leaveme}, 5.
+\I\\{malloc}, 3.
+\I\\{mass\_benefit}, \[7].
+\I\\{metric}, 6.
+\I\|{n}, \[4], \[5].
+\I\\{next}, 7, 8.
+\I\\{norm}, 6.
+\I\\{out}, \[3].
+\I\\{plot}, 8.
+\I\\{position}, 3, 4, 5, 6, 7, 8.
+\I\\{print\_groups}, \[8].
+\I\\{printf}, 8.
+\I\\{size}, 3, 4, 5, 7.
+\I\\{smallest\_dist}, \[7].

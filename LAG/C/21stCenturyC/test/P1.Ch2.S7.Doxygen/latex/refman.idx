@@ -1,0 +1,16 @@
+\indexentry{My Project@{My Project}|hyperpage}{1}
+\indexentry{Compiling the program@{Compiling the program}|hyperpage}{3}
+\indexentry{21st-\/Century-\/Examples@{21st-\/Century-\/Examples}|hyperpage}{5}
+\indexentry{nyt\_feed.c@{nyt\_feed.c}|hyperpage}{9}
+\indexentry{nyt\_feed.c@{nyt\_feed.c}!get\_rss@{get\_rss}|hyperpage}{10}
+\indexentry{get\_rss@{get\_rss}!nyt\_feed.c@{nyt\_feed.c}|hyperpage}{10}
+\indexentry{nyt\_feed.c@{nyt\_feed.c}!parse@{parse}|hyperpage}{10}
+\indexentry{parse@{parse}!nyt\_feed.c@{nyt\_feed.c}|hyperpage}{10}
+\indexentry{nyt\_feed.c@{nyt\_feed.c}!print\_to\_html@{print\_to\_html}|hyperpage}{10}
+\indexentry{print\_to\_html@{print\_to\_html}!nyt\_feed.c@{nyt\_feed.c}|hyperpage}{10}
+\indexentry{nyt\_feed.c@{nyt\_feed.c}!outfile@{outfile}|hyperpage}{11}
+\indexentry{outfile@{outfile}!nyt\_feed.c@{nyt\_feed.c}|hyperpage}{11}
+\indexentry{nyt\_feed.c@{nyt\_feed.c}!rss\_url@{rss\_url}|hyperpage}{11}
+\indexentry{rss\_url@{rss\_url}!nyt\_feed.c@{nyt\_feed.c}|hyperpage}{11}
+\indexentry{nyt\_feed.c@{nyt\_feed.c}!rssfile@{rssfile}|hyperpage}{11}
+\indexentry{rssfile@{rssfile}!nyt\_feed.c@{nyt\_feed.c}|hyperpage}{11}
