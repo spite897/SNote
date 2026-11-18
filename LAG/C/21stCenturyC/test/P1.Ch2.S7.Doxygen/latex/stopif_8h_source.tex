@@ -1,0 +1,21 @@
+\doxysection{stopif.\+h}
+\hypertarget{stopif_8h_source}{}\label{stopif_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <stdlib.h>}\ \textcolor{comment}{//abort}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00006\ \textcolor{keywordtype}{char}\ error\_mode;}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00009\ FILE\ *error\_log;}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ Stopif(assertion,\ error\_action,\ ...)\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ if\ (assertion)\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ fprintf(error\_log\ ?\ error\_log\ :\ stderr,\ \_\_VA\_ARGS\_\_);\ \(\backslash\)}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ fprintf(error\_log\ ?\ error\_log\ :\ stderr,\ "{}\(\backslash\)n"{});\ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ if\ (error\_mode=='s')\ abort();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ else\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{error\_action;\}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \}\ \}}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ }
+
+\end{DoxyCode}

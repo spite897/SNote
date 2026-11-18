@@ -1,0 +1,19 @@
+var NAVTREEINDEX0 =
+{
+"compilation.html":[0],
+"files.html":[2,0],
+"globals.html":[2,1,0],
+"globals_func.html":[2,1,1],
+"globals_vars.html":[2,1,2],
+"index.html":[],
+"md_README.html":[1],
+"nyt__feed_8c.html":[2,0,0],
+"nyt__feed_8c.html#a13cdb0fbeebdba16bc24bdfd319ca675":[2,0,0,5],
+"nyt__feed_8c.html#a41fe7cc60a49a7e8979772021943c97f":[2,0,0,4],
+"nyt__feed_8c.html#a72a5f0dafeef0acfe4c0509712da817a":[2,0,0,0],
+"nyt__feed_8c.html#abfccebfe9b5c5aa647200f1e6730f360":[2,0,0,1],
+"nyt__feed_8c.html#acfae6f583a21504d444d3f1264c1fafb":[2,0,0,3],
+"nyt__feed_8c.html#aea70049b9aeb88ace6137dad8a7a6d50":[2,0,0,2],
+"pages.html":[],
+"stopif_8h_source.html":[2,0,1]
+};

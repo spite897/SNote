@@ -1,0 +1,17 @@
+\chapter{Compile the program }
+\hypertarget{compilation}{}\label{compilation}\index{Compile the program@{Compile the program}}
+Save the following code to makefile.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{CFLAGS=-\/g\ -\/Wall\ -\/O3\ \`{}pkg-\/config\ -\/-\/cflags\ glib-\/2.0\`{}}
+\DoxyCodeLine{LDLIBS=\`{}pkg-\/config\ -\/-\/libs\ glib-\/2.0\`{}}
+\DoxyCodeLine{}
+\DoxyCodeLine{ll\_test:\ \doxymbox{\hyperlink{structlinkedList}{linkedList}}.o}
+
+\end{DoxyCode}
+
+
+Having saved your makefile, use {\ttfamily make} to compile.
+
+Make sure your OS having required packs installed. 

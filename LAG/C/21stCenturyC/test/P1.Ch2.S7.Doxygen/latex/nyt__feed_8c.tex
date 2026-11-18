@@ -1,0 +1,105 @@
+\doxysection{nyt\+\_\+feed.\+c File Reference}
+\hypertarget{nyt__feed_8c}{}\label{nyt__feed_8c}\index{nyt\_feed.c@{nyt\_feed.c}}
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$curl/\+curl.\+h$>$}\newline
+{\ttfamily \+\#include $<$libxml2/\+libxml/\+xpath.\+h$>$}\newline
+{\ttfamily \+\#include "{}stopif.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{nyt__feed_8c_aea70049b9aeb88ace6137dad8a7a6d50}{print\+\_\+to\+\_\+html}} (xml\+XPath\+Object\+Ptr urls, xml\+XPath\+Object\+Ptr titles)
+\item 
+int \doxymbox{\hyperlink{nyt__feed_8c_abfccebfe9b5c5aa647200f1e6730f360}{parse}} (char const \texorpdfstring{$\ast$}{*}infile)
+\item 
+int \doxymbox{\hyperlink{nyt__feed_8c_a72a5f0dafeef0acfe4c0509712da817a}{get\+\_\+rss}} (char const \texorpdfstring{$\ast$}{*}url, char const \texorpdfstring{$\ast$}{*}outfile)
+\item 
+\Hypertarget{nyt__feed_8c_a840291bc02cba5474a4cb46a9b9566fe}\label{nyt__feed_8c_a840291bc02cba5474a4cb46a9b9566fe} 
+int {\bfseries main} (void)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{nyt__feed_8c_a41fe7cc60a49a7e8979772021943c97f}{rss\+\_\+url}} = "{}https:/\+/rss.\+nytimes.\+com/services/xml/rss/nyt/Home\+Page.\+xml"{}
+\item 
+char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{nyt__feed_8c_a13cdb0fbeebdba16bc24bdfd319ca675}{rssfile}} = "{}nytimes\+\_\+feeds.\+rss"{}
+\item 
+char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{nyt__feed_8c_acfae6f583a21504d444d3f1264c1fafb}{outfile}} = "{}now.\+html"{}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A program to read in the NYT\textquotesingle{}s headline feed and produce a simple HTML page from the headlines. 
+
+\label{nyt__feed_8c_doc-func-members}
+\Hypertarget{nyt__feed_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{nyt__feed_8c_a72a5f0dafeef0acfe4c0509712da817a}\index{nyt\_feed.c@{nyt\_feed.c}!get\_rss@{get\_rss}}
+\index{get\_rss@{get\_rss}!nyt\_feed.c@{nyt\_feed.c}}
+\doxysubsubsection{\texorpdfstring{get\_rss()}{get\_rss()}}
+{\footnotesize\ttfamily \label{nyt__feed_8c_a72a5f0dafeef0acfe4c0509712da817a} 
+int get\+\_\+rss (\begin{DoxyParamCaption}\item[{char const \texorpdfstring{$\ast$}{*}}]{url}{, }\item[{char const \texorpdfstring{$\ast$}{*}}]{outfile}{}\end{DoxyParamCaption})}
+
+Use c\+URL\textquotesingle{}s easy interface to download the current RSS feed.
+
+
+\begin{DoxyParams}{Parameters}
+{\em url} & The URL of the NY Times RSS feed. Any of the ones listed at \textbackslash{}url \href{http://www.nytimes.com/services/xml/rss/nyt/}{\texttt{http:\+/\+/\+www.\+nytimes.\+com/\+services/\+xml/\+rss/\+nyt/}} should work.\\
+\hline
+{\em outfile} & The headline file to write to your hard drive. First save the RSS feed to this location, then overwrite it with the short list of links.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1==OK, 0==failure. 
+\end{DoxyReturn}
+\Hypertarget{nyt__feed_8c_abfccebfe9b5c5aa647200f1e6730f360}\index{nyt\_feed.c@{nyt\_feed.c}!parse@{parse}}
+\index{parse@{parse}!nyt\_feed.c@{nyt\_feed.c}}
+\doxysubsubsection{\texorpdfstring{parse()}{parse()}}
+{\footnotesize\ttfamily \label{nyt__feed_8c_abfccebfe9b5c5aa647200f1e6730f360} 
+int parse (\begin{DoxyParamCaption}\item[{char const \texorpdfstring{$\ast$}{*}}]{infile}{}\end{DoxyParamCaption})}
+
+Parse an RSS feed on the hard drive. This will parse the XML, then find all nodes matching the XPath for the title elements and all nodes matching the XPath for the links. Then, it will write those to the outfile.
+
+
+\begin{DoxyParams}{Parameters}
+{\em infile} & The RSS file in. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{nyt__feed_8c_aea70049b9aeb88ace6137dad8a7a6d50}\index{nyt\_feed.c@{nyt\_feed.c}!print\_to\_html@{print\_to\_html}}
+\index{print\_to\_html@{print\_to\_html}!nyt\_feed.c@{nyt\_feed.c}}
+\doxysubsubsection{\texorpdfstring{print\_to\_html()}{print\_to\_html()}}
+{\footnotesize\ttfamily \label{nyt__feed_8c_aea70049b9aeb88ace6137dad8a7a6d50} 
+void print\+\_\+to\+\_\+html (\begin{DoxyParamCaption}\item[{xml\+XPath\+Object\+Ptr}]{urls}{, }\item[{xml\+XPath\+Object\+Ptr}]{titles}{}\end{DoxyParamCaption})}
+
+Print a list of headlines in HTML format to the outfile, which is overwritten.
+
+
+\begin{DoxyParams}{Parameters}
+{\em urls} & The list of urls. This should have been tested for non-\/\+NULLness \\
+\hline
+{\em titles} & The list of titles, also pre-\/tested to be non-\/\+NULL. If the length of the {\ttfamily urls} list or the {\ttfamily titles} list is {\ttfamily NULL}, this will crash. \\
+\hline
+\end{DoxyParams}
+
+
+\label{nyt__feed_8c_doc-var-members}
+\Hypertarget{nyt__feed_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{nyt__feed_8c_acfae6f583a21504d444d3f1264c1fafb}\index{nyt\_feed.c@{nyt\_feed.c}!outfile@{outfile}}
+\index{outfile@{outfile}!nyt\_feed.c@{nyt\_feed.c}}
+\doxysubsubsection{\texorpdfstring{outfile}{outfile}}
+{\footnotesize\ttfamily \label{nyt__feed_8c_acfae6f583a21504d444d3f1264c1fafb} 
+char\texorpdfstring{$\ast$}{*} outfile = "{}now.\+html"{}}
+
+The output file to open in your browser. \Hypertarget{nyt__feed_8c_a41fe7cc60a49a7e8979772021943c97f}\index{nyt\_feed.c@{nyt\_feed.c}!rss\_url@{rss\_url}}
+\index{rss\_url@{rss\_url}!nyt\_feed.c@{nyt\_feed.c}}
+\doxysubsubsection{\texorpdfstring{rss\_url}{rss\_url}}
+{\footnotesize\ttfamily \label{nyt__feed_8c_a41fe7cc60a49a7e8979772021943c97f} 
+char\texorpdfstring{$\ast$}{*} rss\+\_\+url = "{}https:/\+/rss.\+nytimes.\+com/services/xml/rss/nyt/Home\+Page.\+xml"{}}
+
+The URL for an NYT RSS. \Hypertarget{nyt__feed_8c_a13cdb0fbeebdba16bc24bdfd319ca675}\index{nyt\_feed.c@{nyt\_feed.c}!rssfile@{rssfile}}
+\index{rssfile@{rssfile}!nyt\_feed.c@{nyt\_feed.c}}
+\doxysubsubsection{\texorpdfstring{rssfile}{rssfile}}
+{\footnotesize\ttfamily \label{nyt__feed_8c_a13cdb0fbeebdba16bc24bdfd319ca675} 
+char\texorpdfstring{$\ast$}{*} rssfile = "{}nytimes\+\_\+feeds.\+rss"{}}
+
+A local file to write the RSS to. 
