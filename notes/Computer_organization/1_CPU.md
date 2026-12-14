@@ -1,7 +1,3 @@
-# Plog
-- program: **Computer_Architecture** 
-- status: **done** 
-  
 -----------------------------------------------------------------------------
 
 > - 冯诺依曼架构 : Fetch -> Decode -> Execute ( loop till shutdown )
